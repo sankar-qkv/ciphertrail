@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1a1433">
+  <title>Ciphertrail</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%231a1433' d='M0 0h9v9H0z'/%3E%3Cpath fill='%23ff8a2b' d='M4 1h1v1h1v1h1v1h1v1H6v3H3V5H1V4h1V3h1V2h1z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <main>
+    <h1 class="sr">Ciphertrail. Hide a message in a walk</h1>
+
+    <div class="screen">
+      <canvas id="screen" width="720" height="480" role="img" aria-label="A small walker in a town"></canvas>
+
+      <div class="speed" role="group" aria-label="Walking speed">
+        <button type="button" data-speed="1" aria-pressed="true">1x</button>
+        <button type="button" data-speed="2" aria-pressed="false">2x</button>
+        <button type="button" data-speed="4" aria-pressed="false">4x</button>
+        <button type="button" data-speed="8" aria-pressed="false">8x</button>
+      </div>
+
+      <dialog id="title" data-stage="press" aria-label="Main menu">
+        <canvas id="intro" width="240" height="160" aria-hidden="true"></canvas>
+        <div data-for="press">
+          <p>Hide a message in a walk</p>
+          <button type="button" class="press" id="press">Press Start</button>
+        </div>
+        <div data-for="menu" class="menu">
+          <button type="button" class="pick" data-go="write">Write a message</button>
+          <button type="button" class="pick" data-go="read">Read a video</button>
+          <button type="button" class="pick" data-go="walk">Walk around</button>
+          <button type="button" class="pick" data-go="help">How it works</button>
+        </div>
+      </dialog>
+
+      <dialog id="help" class="box" data-stage="done" aria-label="How it works">
+        <div data-for="done">
+          <div id="pages" aria-live="polite">
+            <section><h2>The walk is the message</h2><p>Your message decides every step the character takes. Nothing is added to the video. Anyone who opens it here gets the message back.</p></section>
+            <section hidden><h2>1. Letters become 0s and 1s</h2><p>Computers already store each of these letters as eight 0s and 1s.</p><div class="row"><b class="key">h</b><b>01101000</b></div><div class="row"><b class="key">i</b><b>01101001</b></div></section>
+            <section hidden><h2>2. Every two digits become a step</h2><p>00 is up, 01 is down, 10 is left and 11 is right. So “hi” is this walk:</p><div class="row"><b class="key">h</b><span class="cell"><b>01</b><i class="arrow" data-d="D"></i><em>down</em></span><span class="cell"><b>10</b><i class="arrow" data-d="L"></i><em>left</em></span><span class="cell"><b>10</b><i class="arrow" data-d="L"></i><em>left</em></span><span class="cell"><b>00</b><i class="arrow" data-d="U"></i><em>up</em></span></div><div class="row"><b class="key">i</b><span class="cell"><b>01</b><i class="arrow" data-d="D"></i><em>down</em></span><span class="cell"><b>10</b><i class="arrow" data-d="L"></i><em>left</em></span><span class="cell"><b>10</b><i class="arrow" data-d="L"></i><em>left</em></span><span class="cell"><b>01</b><i class="arrow" data-d="D"></i><em>down</em></span></div></section>
+            <section hidden><h2>3. The video becomes steps again</h2><p>The character stays in the middle while the map slides behind. The site compares the frames to see which way it slid.</p><div class="row"><span>Map slides up</span><i class="arrow" data-d="U"></i><span>they walked down</span><i class="arrow" data-d="D"></i></div><div class="row"><span>Map slides right</span><i class="arrow" data-d="R"></i><span>they walked left</span><i class="arrow" data-d="L"></i></div></section>
+            <section hidden><h2>4. Steps become letters</h2><p>Now the same table is used backwards.</p><div class="row"><span class="cell"><i class="arrow" data-d="D"></i><em>down</em><b>01</b></span><span class="cell"><i class="arrow" data-d="L"></i><em>left</em><b>10</b></span><span class="cell"><i class="arrow" data-d="L"></i><em>left</em><b>10</b></span><span class="cell"><i class="arrow" data-d="U"></i><em>up</em><b>00</b></span><b class="key">h</b></div></section>
+            <section hidden><h2>What about walls?</h2><p>Nobody can walk into a tree. With fewer ways open, a step carries less. The reader has the same map, so it follows the same rule.</p><div class="row"><span class="count">Tree on the left</span><span class="cell"><i class="arrow" data-d="U"></i><b>0</b></span><span class="cell"><i class="arrow" data-d="D"></i><b>10</b></span><span class="cell"><i class="arrow" data-d="R"></i><b>11</b></span></div><div class="row"><span class="count">Only two ways</span><span class="cell"><i class="arrow" data-d="U"></i><b>0</b></span><span class="cell"><i class="arrow" data-d="D"></i><b>1</b></span></div></section>
+            <section hidden><h2>How does it know it’s right?</h2><p>Three extras are hidden in the walk:</p><ul><li>A fixed start (up, down, up, down) that says a message is coming.</li><li>The length, so the reader knows where to stop.</li><li>A checksum, a number worked out from the message. If it doesn’t match, a step was misread, and you get an error instead of a wrong message.</li></ul></section>
+          </div>
+          <div class="menu">
+            <button type="button" class="pick" id="next">Next</button>
+            <button type="button" class="pick" data-back>Back</button>
+            <span id="page" class="small"></span>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog id="write" class="box" data-stage="ask" aria-label="Write a message">
+        <form data-for="ask">
+          <label class="say" for="message">What should the walk say?</label>
+          <textarea id="message" rows="2" placeholder="meet at 6" required></textarea>
+          <p id="trail" class="trail" aria-hidden="true"></p>
+          <p id="estimate" class="small"></p>
+          <p id="write-error" class="error" role="alert"></p>
+          <div class="menu">
+            <button class="pick">Make the video</button>
+            <button type="button" class="pick" data-back>Back</button>
+          </div>
+        </form>
+        <div data-for="work">
+          <p class="say">Walking your message...</p>
+          <progress max="1" value="0" aria-label="Making the video"></progress>
+        </div>
+        <div data-for="done">
+          <p class="say" role="status">Your video is ready to send!</p>
+          <div class="menu">
+            <a id="save" class="pick">Save the video</a>
+            <button type="button" class="pick" id="again">Write another</button>
+            <button type="button" class="pick" data-back>Back</button>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog id="read" class="box" data-stage="ask" aria-label="Read a message">
+        <div data-for="ask">
+          <p class="say">Which video should I read?</p>
+          <p id="read-error" class="error" role="alert"></p>
+          <div class="menu">
+            <input id="file" class="sr" type="file" accept="video/*">
+            <label class="pick" for="file">Choose a video</label>
+            <button type="button" class="pick" data-back>Back</button>
+          </div>
+          <p class="small">You can also drop it on the screen. It stays on your device.</p>
+        </div>
+        <div data-for="work">
+          <p class="say">Following the footsteps...</p>
+          <progress max="1" value="0" aria-label="Reading the video"></progress>
+        </div>
+        <div data-for="done">
+          <p class="small">The walk says:</p>
+          <output id="result" class="say" for="file"></output>
+          <div class="menu">
+            <button type="button" class="pick" id="another">Read another</button>
+            <button type="button" class="pick" data-back>Back</button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+
+    <div class="dpad" role="group" aria-label="Walk around">
+      <button type="button" data-dir="U" aria-label="Walk up"></button>
+      <button type="button" data-dir="L" aria-label="Walk left"></button>
+      <button type="button" data-dir="R" aria-label="Walk right"></button>
+      <button type="button" data-dir="D" aria-label="Walk down"></button>
+    </div>
+
+    <div class="ab">
+      <button type="button" id="b"><i><b>B</b></i><span>Read</span></button>
+      <button type="button" id="a"><i><b>A</b></i><span>Write</span></button>
+    </div>
+
+    <button type="button" class="start" id="start"><i></i>Start</button>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
