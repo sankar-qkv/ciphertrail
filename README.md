@@ -6,8 +6,6 @@
 
 ![Writing a message and reading it back](docs/demo.gif)
 
-[sankar-qkv.github.io/ciphertrail](https://sankar-qkv.github.io/ciphertrail/)
-
 </div>
 
 Inspired by the old Pokémon games: a small town, a little trainer-looking guy, and a secret in where he walks.
