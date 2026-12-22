@@ -10,6 +10,8 @@
 
 </div>
 
+Inspired by the old Pokémon games: a small town, a little trainer-looking guy, and a secret in where he walks.
+
 Type a message and a character walks it across town. Save the video and send it to a friend. To anyone else it's just someone wandering around. Your friend drops it on the site and the message pops out.
 
 Nothing is hidden in the video file. **The walk is the message.**
@@ -66,10 +68,14 @@ It says **hi**. Hi!
 
 ## How it works
 
-```mermaid
-flowchart LR
-  A["hi"] --> B["01101000<br>01101001"] --> C["↓ ← ← ↑<br>↓ ← ← ↓"] --> D["a walk<br>on video"]
-  D --> E["↓ ← ← ↑<br>↓ ← ← ↓"] --> F["01101000<br>01101001"] --> G["hi"]
+```
+hi
+ → 01101000  01101001     letters become digits
+ → ↓ ← ← ↑   ↓ ← ← ↓      digits become steps
+ → a walk on video        send it to a friend
+ → ↓ ← ← ↑   ↓ ← ← ↓      the site watches the steps
+ → 01101000  01101001     steps become digits
+ → hi
 ```
 
 Going in is easy: letters to digits, digits to steps. Coming back out is the fun part, because the site has to work out the steps just by watching the video.
@@ -156,3 +162,5 @@ If you change the map in `src/world.js`, old videos stop working, because the ma
 ## Credits
 
 Town and characters from [Pixel Pack #2](https://opengameart.org/content/isaiah658s-pixel-pack-2) by isaiah658 (CC0). Font: DotGothic16.
+
+Inspired by Pokémon, but a fan-made project with no Nintendo art or code in it. Not affiliated with Nintendo, Game Freak or The Pokémon Company.
