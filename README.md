@@ -6,7 +6,7 @@
 
 ![Writing a message and reading it back](docs/demo.gif)
 
-### [▶ Press Start](https://sankar-qkv.github.io/ciphertrail/)
+[sankar-qkv.github.io/ciphertrail](https://sankar-qkv.github.io/ciphertrail/)
 
 </div>
 
